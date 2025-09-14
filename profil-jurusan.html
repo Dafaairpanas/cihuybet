@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teknik Jaringan Komputer dan Telekomunikasi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --biru: #0062cc;
+      --biru-muda: #0095ff;
+      --biru-sangat-muda: #e6f2ff;
+      --abu: #f8f9fa;
+      --putih: #ffffff;
+      --hitam: #333333;
+      --border: #e0e0e0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      color: var(--hitam);
+      background: var(--putih);
+      line-height: 1.6;
+    }
+
+
+    .header-lab {
+      width: 100%;
+      height: 70vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .header-lab img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .header-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+
+    .header-overlay h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .header-overlay p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      height: 4px;
+      width: 80px;
+      background: var(--putih);
+      margin: 30px auto;
+      border-radius: 2px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: var(--putih);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--biru);
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      font-size: 1.8rem;
+    }
+
+    .menu {
+      display: flex;
+      list-style: none;
+    }
+
+    .menu-item {
+      margin-left: 25px;
+    }
+
+    .menu-link {
+      text-decoration: none;
+      color: var(--hitam);
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-link:hover,
+    .menu-link:active {
+      background-color: var(--biru);
+      color: var(--putih);
+    }
+
+    /* KONTEN */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 30px;
+    }
+
+    section {
+      margin: 60px 0;
+    }
+
+    /* Judul section */
+    .judul-bagian {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      color: var(--biru);
+      text-align: center;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .judul-bagian::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--biru);
+      border-radius: 2px;
+    }
+
+    /* Tentang */
+    .konten-tentang {
+      background: var(--abu);
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 1.1rem;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* Materi */
+    .kotak-pelajaran {
+      background: var(--putih);
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .daftar-pelajaran {
+      list-style-type: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .daftar-pelajaran li {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .daftar-pelajaran li:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      border-color: var(--biru);
+    }
+
+    .daftar-pelajaran li::before {
+      content: '▸';
+      margin-right: 15px;
+      color: var(--biru);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .menu {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .menu-item {
+        margin: 8px 10px;
+      }
+
+      .header-overlay h1 {
+        font-size: 2.5rem;
+      }
+
+      .header-overlay p {
+        font-size: 1.1rem;
+      }
+
+      .container {
+        padding: 40px 20px;
+      }
+
+      section {
+        margin: 40px 0;
+      }
+
+      .judul-bagian {
+        font-size: 1.8rem;
+      }
+
+      .konten-tentang,
+      .kotak-pelajaran {
+        padding: 20px;
+      }
+
+      .daftar-pelajaran {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-network-wired"></i>
+      <span>TJKT</span>
+    </div>
+    <ul class="menu">
+        <li class="menu-item"><a href="#header-lab" class="menu-link">Beranda</a></li>
+      <li class="menu-item"><a href="#tentang" class="menu-link">Tentang</a></li>
+      <li class="menu-item"><a href="#materi" class="menu-link">Materi</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="header-lab" id="header-lab">
+    <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?auto=format&fit=crop&w=2100&q=80" alt="Lab TJKT">
+    <div class="header-overlay">
+      <h1>Teknik Jaringan Komputer dan Telekomunikasi</h1>
+      <div class="divider"></div>
+      <p>Membangun Masa Depan Digital dengan Keahlian Jaringan dan Telekomunikasi</p>
+    </div>
+  </div>
+
+  <!-- KONTEN -->
+  <div class="container">
+
+    <!-- Tentang -->
+    <section id="tentang">
+      <h2 class="judul-bagian">Tentang TJKT</h2>
+      <div class="konten-tentang">
+        <p>
+          Jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT) adalah bidang keahlian yang memfokuskan pada penguasaan teknologi jaringan komputer, sistem telekomunikasi, dan keamanan jaringan.
+          Siswa akan mempelajari cara merancang, mengimplementasikan, dan mengelola infrastruktur jaringan yang andal dan efisien.
+        </p>
+        <p style="margin-top: 20px;">
+          Lulusan TJKT dibekali dengan keterampilan untuk bekerja sebagai network administrator, network engineer, technician jaringan, dan berbagai profesi lainnya di bidang IT dan telekomunikasi.
+        </p>
+      </div>
+    </section>
+
+    <!-- Materi -->
+    <section id="materi">
+      <h2 class="judul-bagian">Apa Saja Yang Dipelajari?</h2>
+      <div class="kotak-pelajaran">
+        <ul class="daftar-pelajaran">
+          <li>Dasar-Dasar Jaringan Komputer</li>
+          <li>Administrasi Server</li>
+          <li>Jaringan Nirkabel (Wireless)</li>
+          <li>Keamanan Jaringan (Network Security)</li>
+          <li>Fiber Optik dan Jaringan Broadband</li>
+          <li>Cloud Computing</li>
+          <li>Internet of Things (IoT)</li>
+          <li>Pemrograman Jaringan</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
